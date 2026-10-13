@@ -1,0 +1,4 @@
+# Only used if the Netlify base directory is the repo root.
+# (If base directory is breeze-site-american_11, Netlify finds netlify/functions there by default.)
+[build]
+  functions = "breeze-site-american_11/netlify/functions"
