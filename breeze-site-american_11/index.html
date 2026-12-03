@@ -132,6 +132,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .nav{display:flex;align-items:center;gap:22px;height:70px}
   .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
   .logo .b{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:1px;background:linear-gradient(180deg,#7db9f8 0%,#1B5FCC 45%,#FFB81C 55%,#E8940A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .logo-img{height:54px;width:auto;display:block;align-self:flex-start;object-fit:contain}
+  @media(max-width:560px){.logo-img{height:44px}}
   .logo .p{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:4.5px;color:var(--ink)}
   .navlinks{display:flex;gap:20px;margin-left:auto}
   .navlinks a{font-weight:600;color:var(--navy);text-decoration:none;font-size:15px}
@@ -163,6 +165,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .hero{background:radial-gradient(1100px 620px at 78% -10%, #1c3f86 0%, transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#0d295a 100%);color:#fff;padding:56px 0 60px;position:relative;overflow:hidden}
   .hero::before{content:"★ ★ ★ ★ ★";position:absolute;top:22px;left:-14px;color:rgba(255,184,28,.16);font-size:56px;letter-spacing:20px;transform:rotate(-90deg);transform-origin:left top}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  /* video hero */
+  .hero.hero-video{background:var(--navy);padding:0;min-height:min(78vh,720px);display:flex;align-items:center}
+  .hero.hero-video::before{display:none}
+  .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:0}
+  .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,20,44,.86) 0%,rgba(6,20,44,.66) 42%,rgba(6,20,44,.22) 78%,rgba(6,20,44,.12) 100%),linear-gradient(180deg,rgba(6,20,44,.35) 0%,transparent 30%,rgba(6,20,44,.45) 100%)}
+  .hero-video .hero-grid{position:relative;z-index:2;grid-template-columns:1fr;width:100%;padding-top:64px;padding-bottom:64px}
+  .hero-video .hero-copy{max-width:760px}
+  .hero-slogan{font-family:var(--disp);font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.5px;line-height:.98;font-size:clamp(42px,6.6vw,84px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+  .hero.hero-video h1{font-size:clamp(20px,2.5vw,30px);font-weight:700;letter-spacing:1.5px;margin-top:16px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .hero.hero-video p.lead{text-transform:uppercase;font-size:15px;letter-spacing:.6px;line-height:1.7;color:#e6eefb;max-width:620px;margin:14px 0 4px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .hero-video .chip{background:rgba(6,20,44,.55);backdrop-filter:blur(4px)}
+  @media(max-width:980px){
+    .hero.hero-video{min-height:0;padding:0}
+    .hero-video .hero-grid{padding-top:44px;padding-bottom:44px}
+    .hero-shade{background:linear-gradient(180deg,rgba(6,20,44,.72) 0%,rgba(6,20,44,.62) 55%,rgba(6,20,44,.8) 100%)}
+    .hero.hero-video p.lead{font-size:13.5px}
+    .hero.hero-video h1{font-size:clamp(19px,5.2vw,26px)}
+  }
   .hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
   .hero h1 .grad{filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
   .hero p.lead{margin:16px 0 22px;font-size:19px;color:#dbe6f7;max-width:540px}
@@ -374,8 +394,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Breeze Pest Control home">
-      <span class="b">BREEZE</span>
-      <span class="p">PEST CONTROL</span>
+      <img class="logo-img" src="/assets/breeze-logo.png" alt="Breeze Pest Control" width="693" height="200" />
     </a>
     <nav class="navlinks" aria-label="Main">
       <a href="/services/">Services</a>
@@ -402,12 +421,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <main id="top">
 
 <!-- ================= HERO ================= -->
-<section class="hero" aria-label="Intro">
+<section class="hero hero-video" aria-label="Intro">
+  <video class="hero-vid" autoplay muted loop playsinline preload="metadata" poster="/assets/hero-loop-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="/assets/hero-loop-720.mp4" type="video/mp4" media="(max-width:760px)" />
+    <source src="/assets/hero-loop-1080.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="kicker" style="color:var(--gold)">Pensacola · Family-Owned Since 2015</span>
-      <h1>Pensacola Pest Control<br><span class="grad">You Can Trust</span></h1>
-      <p class="lead">Local, licensed pest and termite protection for Pensacola, Gulf Breeze, Pace, Milton, Navarre &amp; Perdido Key</p>
+      <p class="hero-slogan">Pests Gone.<br>Life's a Breeze.</p>
+      <h1>The Panhandle's Top-Rated Pest Control Provider.</h1>
+      <p class="lead">Trust Breeze for local, licensed pest and termite protection in Pensacola, Gulf Breeze, Pace, Milton, Navarre &amp; Perdido Key. First visit within 48 hours, backed by our unlimited reservice guarantee.</p>
       <div class="offer-badge">★ Summer Special — <b>$100 OFF</b> Your Initial Service</div>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="#quote">Get a Free Quote →</a>
@@ -418,14 +443,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <span class="chip">Licensed &amp; insured · FDACS #JF257464</span>
         <span class="chip">Unlimited reservice guarantee</span>
               </div>
-    </div>
-    <div class="hero-img">
-      <img src="/assets/hero.jpg" alt="Breeze Pest Control truck and technician at the Pensacola Beach ball water tower" width="1254" height="1254" />
-      <div class="ratecard">
-        <div class="stars">★★★★★</div>
-        <div class="n">4.9 / 5</div>
-        <div class="s">Trusted Pensacola Reviews</div>
-      </div>
     </div>
   </div>
 </section>
@@ -729,7 +746,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <footer>
   <div class="wrap fgrid4">
     <div>
-      <a class="logo" href="#top" style="margin-bottom:12px"><span class="b">BREEZE</span><span class="p" style="color:#fff">PEST CONTROL</span></a>
+      <a class="logo" href="#top" style="margin-bottom:12px"><img class="logo-img" src="/assets/breeze-logo.png" alt="Breeze Pest Control" width="693" height="200" loading="lazy" style="height:58px;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box" /></a>
       <p style="margin-top:10px">Pensacola's local home protection team. Family-owned, refreshingly honest — since 2015.</p>
       <p style="margin-top:12px">545 Brent Lane<br>Pensacola, FL 32503<br><a href="tel:+18504008445" onclick="phoneClick()">(850) 400-8445</a><br><a href="mailto:team@breezepestcontrol.co">team@breezepestcontrol.co</a></p>
     </div>

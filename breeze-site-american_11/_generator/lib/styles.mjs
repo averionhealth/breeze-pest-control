@@ -48,6 +48,8 @@ const BASE = `
   .nav{display:flex;align-items:center;gap:22px;height:70px}
   .logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
   .logo .b{font-family:var(--disp);font-weight:800;font-size:34px;letter-spacing:1px;background:linear-gradient(180deg,#7db9f8 0%,#1B5FCC 45%,#FFB81C 55%,#E8940A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+  .logo-img{height:54px;width:auto;display:block;align-self:flex-start;object-fit:contain}
+  @media(max-width:560px){.logo-img{height:44px}}
   .logo .p{font-family:var(--disp);font-weight:700;font-size:12.5px;letter-spacing:4.5px;color:var(--ink)}
   .navlinks{display:flex;gap:20px;margin-left:auto}
   .navlinks a{font-weight:600;color:var(--navy);text-decoration:none;font-size:15px}

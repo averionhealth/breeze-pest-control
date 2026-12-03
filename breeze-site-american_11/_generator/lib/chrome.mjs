@@ -95,8 +95,7 @@ ${counties.map((c) => `          <a href="${c.href}">${escapeHtml(c.label)}</a>`
 <header>
   <div class="wrap nav">
     <a class="logo" href="/" aria-label="Breeze Pest Control home">
-      <span class="b">BREEZE</span>
-      <span class="p">PEST CONTROL</span>
+      <img class="logo-img" src="/assets/breeze-logo.png" alt="Breeze Pest Control" width="693" height="200" />
     </a>
     <nav class="navlinks" aria-label="Main">
       <a href="/services/">Services</a>
@@ -185,7 +184,7 @@ export function footer(site, counties = []) {
   return `<footer>
   <div class="wrap fgrid4">
     <div>
-      <a class="logo" href="/" style="margin-bottom:12px"><span class="b">BREEZE</span><span class="p" style="color:#fff">PEST CONTROL</span></a>
+      <a class="logo" href="/" style="margin-bottom:12px"><img class="logo-img" src="/assets/breeze-logo.png" alt="Breeze Pest Control" width="693" height="200" loading="lazy" style="height:58px;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box" /></a>
       <p style="margin-top:10px">Pensacola's local home protection team. Family-owned, refreshingly honest — since 2015.</p>
       <p style="margin-top:12px">${site.address.street}<br>${site.address.city}, ${site.address.region} ${site.address.postalCode}<br><a href="tel:${site.phoneHref}" onclick="phoneClick()">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
     </div>
